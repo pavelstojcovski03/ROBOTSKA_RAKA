@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Симулатор на роботска рака</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="v" aria-label="3D приказ на роботската рака"></main>
+
+  <aside>
+    <h1>Симулатор на роботска рака</h1>
+
+    <section>
+      <h2>Зглобови (директна кинематика)</h2>
+      <div id="sl"></div>
+      <div class="opts">
+        <label><input type="checkbox" id="fr" checked> Координатни системи:</label>
+        <span class="axx">X</span> <span class="axy">Y</span> <span class="axz">Z</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Моментална положба</h2>
+      <pre id="dat"></pre>
+    </section>
+
+    <section>
+      <h2>Инверзна кинематика - Позиција</h2>
+      <div id="posr"></div>
+      <h2 class="sub">Инверзна кинематика - Ориентација</h2>
+      <div id="orir"></div>
+      <h2 class="sub">Контроли за инверзна кинематика</h2>
+      <div class="checks">
+        <label><input type="checkbox" id="fo"> Фиксирана ориентација</label>
+        <label><input type="checkbox" id="po" checked> Само позиција</label>
+        <label><input type="checkbox" id="pts"> Прикажи достижливи точки</label>
+        <label><input type="checkbox" id="ws"> Прикажи workspace</label>
+      </div>
+      <div class="btns">
+        <button id="go" class="main">Пресметај</button>
+        <button id="rs">Ресетирај</button>
+        <button id="cur">Земи ја моменталната</button>
+      </div>
+      <div id="st" class="m" role="status"></div>
+      <label>Решенија<select id="so"></select></label>
+    </section>
+
+    <details>
+      <summary>Јакобијан и сингуларитет</summary>
+      <div id="jt"></div>
+      <div id="sg" class="m"></div>
+    </details>
+
+    <details>
+      <summary>Траекторија</summary>
+      <div class="btns">
+        <button id="tr">Прикажи</button>
+        <button id="dc">Преземи CSV</button>
+        <button id="dj">Преземи JSON</button>
+        <button id="tc">Избриши</button>
+      </div>
+      <textarea id="cs" rows="6" readonly aria-label="Траекторија во CSV"></textarea>
+    </details>
+
+    <details>
+      <summary>STL делови</summary>
+      <div id="stls" class="m">Се вчитува...</div>
+      <label>Избери STL датотеки рачно<input type="file" id="stl" accept=".stl" multiple></label>
+      <label>Размер (1 mm во STL = 0.001 m)<input type="number" id="sc" value="0.001" step="0.001"></label>
+      <div id="pt"></div>
+    </details>
+
+    <details>
+      <summary>Конфигурација (DH параметри)</summary>
+      <textarea id="cf" rows="12" spellcheck="false" aria-label="Конфигурација во JSON"></textarea>
+      <div class="btns"><button id="ap">Примени</button></div>
+      <div id="ce" class="e"></div>
+    </details>
+
+    <details>
+      <summary>WebSocket врска</summary>
+      <label>Адреса<input type="text" id="wsu"></label>
+      <div class="btns"><button id="wsc">Поврзи</button> <span id="wss">исклучено</span></div>
+    </details>
+
+  </aside>
+
+  <script src="js/lib/three.min.js"></script>
+  <script src="js/lib/OrbitControls.js"></script>
+  <script src="js/lib/STLLoader.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/kinematics.js"></script>
+  <script src="js/gripper.js"></script>
+  <script src="js/collision.js"></script>
+  <script src="js/robot.js"></script>
+  <script src="js/workspace.js"></script>
+  <script src="js/panel.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
